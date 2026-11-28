@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2026학년도 학생 생활 및 교육환경 실태조사</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-color: #f1f3f6;
+      font-family: 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', sans-serif;
+      color: #222;
+      overflow-x: hidden;
+      user-select: none;
+    }
+
+    /* 상단 공식 기관 헤더 바 */
+    .gov-header {
+      background-color: #1a3b70;
+      color: white;
+      padding: 14px 24px;
+      font-size: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 3px solid #0f254a;
+      gap: 10px;
+    }
+
+    .gov-header strong {
+      font-size: 16px;
+      letter-spacing: -0.5px;
+    }
+
+    .gov-header span {
+      font-size: 12px;
+      color: #cbd5e1;
+      white-space: nowrap;
+    }
+
+    /* 메인 컨테이너 */
+    .main-wrapper {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px 16px;
+    }
+
+    /* 진지한 설문조사 서식 카드 (PC, 태블릿, 모바일 대응) */
+    .survey-card {
+      background: #ffffff;
+      width: 100%;
+      max-width: 580px;
+      padding: 36px 32px;
+      border: 1px solid #d1d5db;
+      border-top: 4px solid #1a3b70;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .doc-num {
+      font-size: 12px;
+      color: #6b7280;
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      margin: 0 0 12px 0;
+      font-size: 21px;
+      font-weight: bold;
+      color: #111827;
+      letter-spacing: -0.5px;
+      line-height: 1.35;
+    }
+
+    .sub-desc {
+      margin: 0 0 20px 0;
+      font-size: 13.5px;
+      color: #4b5563;
+      line-height: 1.6;
+      background-color: #f8fafc;
+      padding: 14px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .guide-notice {
+      font-size: 13px;
+      color: #b91c1c;
+      font-weight: bold;
+      margin-bottom: 14px;
+      line-height: 1.5;
+    }
+
+    /* 약관 리스트 스타일 */
+    .terms-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 20px 0;
+      border-top: 1px solid #9ca3af;
+    }
+
+    .terms-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 13px 6px;
+      border-bottom: 1px solid #e5e7eb;
+      gap: 12px;
+    }
+
+    .terms-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      color: #1f2937;
+      cursor: pointer;
+      line-height: 1.4;
+    }
+
+    .terms-label input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      min-width: 18px;
+      accent-color: #1a3b70;
+      cursor: pointer;
+      margin: 0;
+    }
+
+    .req-tag {
+      color: #1a3b70;
+      font-weight: bold;
+    }
+
+    .opt-tag {
+      color: #6b7280;
+    }
+
+    .view-btn {
+      font-size: 12.5px;
+      color: #4b5563;
+      background-color: #f3f4f6;
+      border: 1px solid #d1d5db;
+      padding: 5px 10px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .view-btn:hover {
+      background-color: #e5e7eb;
+    }
+
+    /* 만 8세 이상 확인 박스 */
+    .age-check-box {
+      background-color: #f9fafb;
+      padding: 14px;
+      margin-bottom: 26px;
+      border: 1px solid #d1d5db;
+    }
+
+    /* 하단 버튼 영역 */
+    .btn-container {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .action-btn {
+      width: 160px;
+      padding: 14px 0;
+      font-size: 15px;
+      font-weight: bold;
+      border: none;
+      cursor: pointer;
+    }
+
+    #agreeBtn {
+      background-color: #1a3b70;
+      color: white;
+      z-index: 100;
+    }
+
+    #disagreeBtn {
+      background-color: #ffffff;
+      color: #374151;
+      border: 1px solid #9ca3af;
+    }
+
+    #disagreeBtn:hover {
+      background-color: #f3f4f6;
+    }
+
+    /* 하단 기관 푸터 */
+    .gov-footer {
+      text-align: center;
+      padding: 16px;
+      font-size: 12px;
+      color: #6b7280;
+      border-top: 1px solid #e5e7eb;
+      background-color: #f9fafb;
+    }
+
+    /* 공용 공식 모달 팝업 스타일 */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background-color: rgba(0, 0, 0, 0.55);
+      z-index: 500;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+    }
+
+    .modal-box {
+      background: #ffffff;
+      width: 100%;
+      max-width: 480px;
+      border: 1px solid #9ca3af;
+      border-top: 4px solid #1a3b70;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      display: flex;
+      flex-direction: column;
+      max-height: 85vh;
+    }
+
+    .modal-box.warn-mode {
+      border-top: 4px solid #b91c1c;
+    }
+
+    .modal-header {
+      padding: 15px 20px;
+      border-bottom: 1px solid #e5e7eb;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #f8fafc;
+    }
+
+    .modal-header h2 {
+      margin: 0;
+      font-size: 16px;
+      color: #111827;
+    }
+
+    .modal-close-x {
+      background: none;
+      border: none;
+      font-size: 22px;
+      color: #6b7280;
+      cursor: pointer;
+      line-height: 1;
+      padding: 0 4px;
+    }
+
+    .modal-body {
+      padding: 20px;
+      overflow-y: auto;
+      font-size: 13.5px;
+      color: #374151;
+      line-height: 1.7;
+    }
+
+    .modal-body h3 {
+      font-size: 13.5px;
+      color: #1a3b70;
+      margin: 14px 0 6px 0;
+    }
+
+    .modal-body h3:first-child {
+      margin-top: 0;
+    }
+
+    .modal-body p {
+      margin: 0 0 10px 0;
+    }
+
+    .missing-list {
+      margin: 12px 0 0 0;
+      padding: 12px 16px 12px 30px;
+      background-color: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+      font-weight: bold;
+      font-size: 13.5px;
+      line-height: 1.8;
+    }
+
+    .modal-footer {
+      padding: 12px 20px;
+      border-top: 1px solid #e5e7eb;
+      text-align: center;
+      background-color: #f9fafb;
+    }
+
+    .modal-confirm-btn {
+      background-color: #1a3b70;
+      color: white;
+      border: none;
+      padding: 10px 32px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    /* 태블릿 반응형 (768px 이하) */
+    @media (max-width: 768px) {
+      .survey-card {
+        max-width: 520px;
+        padding: 28px 24px;
+      }
+    }
+
+    /* 모바일 반응형 (480px 이하) */
+    @media (max-width: 480px) {
+      .gov-header {
+        padding: 12px 16px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+      }
+
+      .gov-header strong {
+        font-size: 15px;
+      }
+
+      .main-wrapper {
+        padding: 14px 12px;
+        align-items: flex-start;
+      }
+
+      .survey-card {
+        padding: 22px 16px;
+      }
+
+      h1 {
+        font-size: 18px;
+      }
+
+      .sub-desc {
+        font-size: 12.5px;
+        padding: 12px;
+      }
+
+      .guide-notice {
+        font-size: 12px;
+      }
+
+      .terms-item {
+        padding: 11px 2px;
+      }
+
+      .terms-label {
+        font-size: 13px;
+        gap: 8px;
+      }
+
+      .view-btn {
+        font-size: 11.5px;
+        padding: 4px 8px;
+      }
+
+      .age-check-box {
+        padding: 12px;
+        margin-bottom: 20px;
+      }
+
+      .btn-container {
+        gap: 8px;
+      }
+
+      .action-btn {
+        flex: 1;
+        width: auto;
+        padding: 13px 0;
+        font-size: 14.5px;
+      }
+    }
+
+    /* 갑툭튀 전체 화면 + 배경 섬광 효과 */
+    #scareOverlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background-color: black;
+      z-index: 9999;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      animation: strobe 0.06s infinite;
+    }
+
+    #scareOverlay img {
+      width: 130vw;
+      height: 130vh;
+      object-fit: cover;
+      animation: extremeJump 0.04s infinite;
+    }
+
+    @keyframes extremeJump {
+      0% { transform: scale(1.15) translate(15px, 15px) rotate(2deg); }
+      25% { transform: scale(1.35) translate(-15px, -15px) rotate(-2deg); }
+      50% { transform: scale(1.2) translate(15px, -15px) rotate(1deg); }
+      75% { transform: scale(1.4) translate(-15px, 15px) rotate(-1deg); }
+      100% { transform: scale(1.15) translate(15px, 15px) rotate(2deg); }
+    }
+
+    @keyframes strobe {
+      0% { background-color: #000000; }
+      50% { background-color: #ff0000; }
+      100% { background-color: #ffffff; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="gov-header">
+    <strong>학생 교육환경 및 생활 실태조사 시스템</strong>
+    <span>온라인 설문조사 포털</span>
+  </header>
+
+  <main class="main-wrapper">
+    <div class="survey-card">
+      <div class="doc-num">조사문서번호 : 제2026-학생지원-114호</div>
+      <h1>2026학년도 학교 생활 만족도 설문조사</h1>
+      <div class="sub-desc">
+        본 조사는 「초·중등교육법」 및 학교 교육과정 운영 계획에 따라 학생들의 학교 생활 만족도와 교육환경 개선 의견을 수렴하기 위해 실시됩니다. 응답 내용은 통계 목적으로만 활용됩니다.
+      </div>
+      
+      <div class="guide-notice">
+        ※ 개인정보 보호법 제15조에 따라 일괄 전체동의는 제공하지 않으며, 필수 항목을 개별 확인 후 동의해 주시기 바랍니다.
+      </div>
+
+      <ul class="terms-list">
+        <li class="terms-item">
+          <label class="terms-label">
+            <input type="checkbox" class="req-check" data-name="학교 설문조사 이용약관 동의 (필수)">
+            <span>학교 설문조사 이용약관 동의 <span class="req-tag">(필수)</span></span>
+          </label>
+          <button type="button" class="view-btn" onclick="openTermsModal(0)">내용보기</button>
+        </li>
+        <li class="terms-item">
+          <label class="terms-label">
+            <input type="checkbox" class="req-check" data-name="개인정보 수집 및 이용 동의 (필수)">
+            <span>개인정보 수집 및 이용 동의 <span class="req-tag">(필수)</span></span>
+          </label>
+          <button type="button" class="view-btn" onclick="openTermsModal(1)">내용보기</button>
+        </li>
+        <li class="terms-item">
+          <label class="terms-label">
+            <input type="checkbox" class="req-check" data-name="개인정보 제3자 제공 동의 (필수)">
+            <span>개인정보 제3자 제공 동의 <span class="req-tag">(필수)</span></span>
+          </label>
+          <button type="button" class="view-btn" onclick="openTermsModal(2)">내용보기</button>
+        </li>
+        <li class="terms-item">
+          <label class="terms-label">
+            <input type="checkbox" class="req-check" data-name="개인정보 처리 위탁 동의 (필수)">
+            <span>개인정보 처리 위탁 동의 <span class="req-tag">(필수)</span></span>
+          </label>
+          <button type="button" class="view-btn" onclick="openTermsModal(3)">내용보기</button>
+        </li>
+        <li class="terms-item">
+          <label class="terms-label">
+            <input type="checkbox" class="opt-check" data-name="개인정보 수집 및 이용 동의 (선택)">
+            <span>개인정보 수집 및 이용 동의 <span class="opt-tag">(선택)</span></span>
+          </label>
+          <button type="button" class="view-btn" onclick="openTermsModal(4)">내용보기</button>
+        </li>
+      </ul>
+
+      <div class="age-check-box">
+        <label class="terms-label">
+          <input type="checkbox" id="ageCheck" class="req-check" data-name="본인은 만 8세 이상입니다. (필수)">
+          <span><strong>본인은 만 8세 이상입니다.</strong> <span class="req-tag">(필수)</span></span>
+        </label>
+      </div>
+
+      <div class="btn-container">
+        <button type="button" id="agreeBtn" class="action-btn">동의</button>
+        <button type="button" id="disagreeBtn" class="action-btn">비동의</button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="gov-footer">
+    COPYRIGHT © 2026 학생 교육환경 실태조사 위원회. ALL RIGHTS RESERVED.
+  </footer>
+
+  <div id="customModal" class="modal-backdrop" onclick="closeModalOnBackdrop(event)">
+    <div id="modalBox" class="modal-box">
+      <div class="modal-header">
+        <h2 id="modalTitle">안내</h2>
+        <button type="button" class="modal-close-x" onclick="closeCustomModal()">&times;</button>
+      </div>
+      <div id="modalContent" class="modal-body"></div>
+      <div class="modal-footer">
+        <button type="button" class="modal-confirm-btn" onclick="closeCustomModal()">확인</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="scareOverlay">
+    <img id="scareImg" src="scare.jpg" alt="깜짝 사진">
+  </div>
+
+  <audio id="scareAudio" src="scream.mp3" preload="auto" loop></audio>
+
+  <script>
+    const agreeBtn = document.getElementById('agreeBtn');
+    const disagreeBtn = document.getElementById('disagreeBtn');
+    const scareOverlay = document.getElementById('scareOverlay');
+    const scareAudio = document.getElementById('scareAudio');
+    const reqChecks = document.querySelectorAll('.req-check');
+    const ageCheck = document.getElementById('ageCheck');
+
+    // 상세 약관 데이터
+    const termsDetails = [
+      {
+        title: "학교 설문조사 이용약관 동의 (필수)",
+        html: `
+          <h3>제1조 (목적)</h3>
+          <p>본 약관은 학생 교육환경 및 생활 실태조사 위원회(이하 "위원회")가 제공하는 온라인 설문조사 시스템의 이용 조건 및 절차, 참여자의 권리·의무 및 책임사항을 규정함을 목적으로 합니다.</p>
+          <h3>제2조 (설문 참여의 원칙)</h3>
+          <p>① 본 설문조사는 재학생의 객관적인 학교 생활 만족도 및 건의사항을 수렴하기 위해 진행됩니다.<br>
+          ② 참여자는 본인의 실제 경험과 의견을 바탕으로 성실하게 응답하여야 하며, 타인의 명의를 도용하거나 허위 응답을 반복 전송해서는 안 됩니다.</p>
+          <h3>제3조 (시스템 이용 제한)</h3>
+          <p>위원회는 설문 시스템의 안정적 운영을 저해하는 비정상적인 접근이나 자동화 프로그램(매크로 등)을 이용한 접속이 감지될 경우 해당 응답 데이터를 무효 처리할 수 있습니다.</p>
+          <h3>제4조 (통계 자료의 활용)</h3>
+          <p>수집된 설문 결과는 개인을 식별할 수 없는 익명화된 통계 형태로 가공되어 학교 교육과정 개선 및 학생 복지 정책 수립의 기초 자료로만 활용됩니다.</p>
+        `
+      },
+      {
+        title: "개인정보 수집 및 이용 동의 (필수)",
+        html: `
+          <h3>1. 개인정보의 수집·이용 목적</h3>
+          <p>2026학년도 학교 생활 만족도 및 교육환경 실태조사 통계 분석, 학년별·학급별 응답 분포 산출, 중복 응답 방지</p>
+          <h3>2. 수집하는 개인정보의 항목</h3>
+          <p>- 필수항목: 소속 학교명, 학년, 반, 성별, 설문 문항별 응답 기록, 접속 일시 및 단말기 환경 정보(IP/브라우저 식별값)</p>
+          <h3>3. 개인정보의 보유 및 이용 기간</h3>
+          <p><strong>설문조사 종료 및 2026학년도 교육환경 개선 결과 보고서 발간 완료 시까지 (최대 1년 보관 후 지체 없이 파기)</strong></p>
+          <h3>4. 동의 거부 권리 및 불이익 안내</h3>
+          <p>귀하는 개인정보 수집 및 이용에 대한 동의를 거부할 권리가 있습니다. 다만, 필수 항목에 대한 동의를 거부하실 경우 온라인 설문조사 참여가 제한됩니다.</p>
+        `
+      },
+      {
+        title: "개인정보 제3자 제공 동의 (필수)",
+        html: `
+          <h3>1. 개인정보를 제공받는 자</h3>
+          <p>- 해당 소속 학교 교무기획부, 학생생활안전부 및 교육과정평가위원회<br>
+          - 관할 교육지원청 학생지원과 통계 담당 부서</p>
+          <h3>2. 제공받는 자의 개인정보 이용 목적</h3>
+          <p>학교별 교육환경 실태 파악, 급식·시설·생활지도 만족도 개선 대책 수립 및 교육행정 기초 통계 작성</p>
+          <h3>3. 제공하는 개인정보의 항목</h3>
+          <p>소속 학교명, 학년, 설문 응답 통계 데이터 (성명 및 연락처 등 직접 식별 정보는 제외하고 비식별 코드로 변환하여 제공)</p>
+          <h3>4. 제공받는 자의 보유 및 이용 기간</h3>
+          <p><strong>제공 목적 달성 시(2026학년도 학교 운영 평가 종료 시)까지 보유 후 즉시 파기</strong></p>
+        `
+      },
+      {
+        title: "개인정보 처리 위탁 동의 (필수)",
+        html: `
+          <h3>1. 개인정보 처리 위탁 안내</h3>
+          <p>위원회는 원활한 온라인 설문조사 시스템 운영과 데이터 백업 및 보안 관리를 위하여 아래와 같이 개인정보 처리 업무를 외부 전문기관에 위탁하고 있습니다.</p>
+          <h3>2. 수탁업체 및 위탁업무 내용</h3>
+          <p>- <strong>수탁업체:</strong> (주)한국교육정보시스템운영단<br>
+          - <strong>위탁업무 내용:</strong> 온라인 설문조사 웹 서버 호스팅, 트래픽 분산 처리, 응답 데이터베이스 암호화 보관 및 시스템 장애 유지보수<br>
+          - <strong>위탁기간:</strong> 2026학년도 설문조사 시스템 운영 계약 종료 시까지</p>
+          <h3>3. 안전성 확보 조치</h3>
+          <p>수탁업체는 개인정보 보호법 제26조에 따라 위탁업무 수행 목적 외 개인정보 처리 금지, 기술적·관리적 보호조치, 재위탁 제한 등 엄격한 보안 의무를 준수합니다.</p>
+        `
+      },
+      {
+        title: "개인정보 수집 및 이용 동의 (선택)",
+        html: `
+          <h3>1. 수집 및 이용 목적</h3>
+          <p>설문조사 결과에 따른 후속 심층 면담(FGI) 대상자 선정, 학생 자치회 간담회 초청 안내 및 설문 참여 감사 모바일 쿠폰 추첨 발송</p>
+          <h3>2. 수집하는 개인정보 항목</h3>
+          <p>- 선택항목: 학생 본인 또는 보호자 휴대전화번호, 이메일 주소 (추후 별도 입력 시에 한함)</p>
+          <h3>3. 보유 및 이용 기간</h3>
+          <p><strong>후속 간담회 종료 및 추첨 경품 발송 완료 후 30일 이내 즉시 파기</strong></p>
+          <h3>4. 동의 거부 권리 안내</h3>
+          <p>선택 항목에 대한 동의는 거부하실 수 있으며, 미동의 시에도 기본 설문조사 참여에는 불이익이 없습니다.</p>
+        `
+      }
+    ];
+
+    function openTermsModal(index) {
+      const modal = document.getElementById('customModal');
+      const modalBox = document.getElementById('modalBox');
+      modalBox.classList.remove('warn-mode');
+      document.getElementById('modalTitle').innerText = termsDetails[index].title;
+      document.getElementById('modalContent').innerHTML = termsDetails[index].html;
+      document.getElementById('modalContent').scrollTop = 0;
+      modal.style.display = 'flex';
+    }
+
+    function openMissingModal(missingItems) {
+      const modal = document.getElementById('customModal');
+      const modalBox = document.getElementById('modalBox');
+      modalBox.classList.add('warn-mode');
+
+      let ageNotice = "";
+      if (!ageCheck.checked) {
+        ageNotice = `<p style="color:#b91c1c; font-weight:bold; margin-bottom:8px;">※ 만 8세 이상 연령 확인이 완료되지 않았습니다. 만 8세 이상이 맞으십니까?</p>`;
+      }
+
+      let listHtml = '<ul class="missing-list">';
+      for (let i = 0; i < missingItems.length; i++) {
+        listHtml += `<li>${missingItems[i]}</li>`;
+      }
+      listHtml += '</ul>';
+
+      document.getElementById('modalTitle').innerText = "필수 확인 항목 미동의 안내";
+      document.getElementById('modalContent').innerHTML = `
+        ${ageNotice}
+        <p>필수 항목에 대한 개별 동의가 완료되지 않아 다음 단계로 진행할 수 없습니다.<br>아래 <strong>미체크된 필수 항목</strong>을 확인 후 체크해 주시기 바랍니다.</p>
+        ${listHtml}
+      `;
+      document.getElementById('modalContent').scrollTop = 0;
+      modal.style.display = 'flex';
+    }
+
+    function closeCustomModal() {
+      document.getElementById('customModal').style.display = 'none';
+    }
+
+    function closeModalOnBackdrop(e) {
+      if (e.target.id === 'customModal') {
+        closeCustomModal();
+      }
+    }
+
+    // 필수 항목만 검사하여 미체크 목록 반환 (선택 항목은 체크 안 해도 통과)
+    function getMissingRequiredItems() {
+      const missing = [];
+      for (let i = 0; i < reqChecks.length; i++) {
+        if (!reqChecks[i].checked) {
+          missing.push(reqChecks[i].getAttribute('data-name'));
+        }
+      }
+      return missing;
+    }
+
+    function isRequiredChecked() {
+      return getMissingRequiredItems().length === 0;
+    }
+
+    function runAway() {
+      agreeBtn.style.position = 'fixed';
+      const btnWidth = window.innerWidth <= 480 ? 120 : 160;
+      agreeBtn.style.width = btnWidth + 'px';
+
+      const padding = 16;
+      const maxX = window.innerWidth - btnWidth - padding;
+      const maxY = window.innerHeight - agreeBtn.offsetHeight - padding;
+
+      const randomX = Math.max(padding, Math.floor(Math.random() * maxX));
+      const randomY = Math.max(padding, Math.floor(Math.random() * maxY));
+
+      agreeBtn.style.left = randomX + 'px';
+      agreeBtn.style.top = randomY + 'px';
+    }
+
+    agreeBtn.addEventListener('mouseover', function() {
+      if (isRequiredChecked()) {
+        runAway();
+      }
+    });
+
+    agreeBtn.addEventListener('touchstart', function(e) {
+      if (isRequiredChecked()) {
+        e.preventDefault();
+        runAway();
+      }
+    });
+
+    agreeBtn.addEventListener('click', function() {
+      const missingItems = getMissingRequiredItems();
+      if (missingItems.length > 0) {
+        openMissingModal(missingItems);
+        return;
+      }
+      runAway();
+    });
+
+    disagreeBtn.addEventListener('click', function() {
+      scareOverlay.style.display = 'flex';
+
+      if (document.documentElement.requestFullscreen) {
+        document.documentElement.requestFullscreen().catch(function() {});
+      }
+
+      scareAudio.volume = 1.0;
+      scareAudio.loop = true;
+      scareAudio.currentTime = 0;
+      scareAudio.play().catch(function(err) {
+        console.log('오디오 재생 오류:', err);
+      });
+
+      if (navigator.vibrate) {
+        navigator.vibrate(2000);
+      }
+    });
+  </script>
+
+</body>
+</html>
