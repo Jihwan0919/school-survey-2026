@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>2026학년도 학생 생활 및 교육환경 실태조사</title>
   <style>
     * {
@@ -31,7 +31,6 @@
       justify-content: space-between;
       align-items: center;
       border-bottom: 3px solid #0f254a;
-      gap: 10px;
     }
 
     .gov-header strong {
@@ -42,7 +41,6 @@
     .gov-header span {
       font-size: 12px;
       color: #cbd5e1;
-      white-space: nowrap;
     }
 
     /* 메인 컨테이너 */
@@ -51,14 +49,14 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      padding: 24px 16px;
+      padding: 20px;
     }
 
-    /* 진지한 설문조사 서식 카드 (PC, 태블릿, 모바일 대응) */
+    /* 진지한 설문조사 서식 카드 */
     .survey-card {
       background: #ffffff;
       width: 100%;
-      max-width: 580px;
+      max-width: 540px;
       padding: 36px 32px;
       border: 1px solid #d1d5db;
       border-top: 4px solid #1a3b70;
@@ -77,7 +75,7 @@
       font-weight: bold;
       color: #111827;
       letter-spacing: -0.5px;
-      line-height: 1.35;
+      word-break: keep-all;
     }
 
     .sub-desc {
@@ -88,6 +86,7 @@
       background-color: #f8fafc;
       padding: 14px;
       border: 1px solid #e2e8f0;
+      word-break: keep-all;
     }
 
     .guide-notice {
@@ -95,7 +94,8 @@
       color: #b91c1c;
       font-weight: bold;
       margin-bottom: 14px;
-      line-height: 1.5;
+      line-height: 1.45;
+      word-break: keep-all;
     }
 
     /* 약관 리스트 스타일 */
@@ -112,7 +112,7 @@
       align-items: center;
       padding: 13px 6px;
       border-bottom: 1px solid #e5e7eb;
-      gap: 12px;
+      gap: 8px;
     }
 
     .terms-label {
@@ -122,13 +122,13 @@
       font-size: 14px;
       color: #1f2937;
       cursor: pointer;
-      line-height: 1.4;
+      word-break: keep-all;
     }
 
     .terms-label input[type="checkbox"] {
-      width: 18px;
-      height: 18px;
-      min-width: 18px;
+      width: 17px;
+      height: 17px;
+      min-width: 17px;
       accent-color: #1a3b70;
       cursor: pointer;
       margin: 0;
@@ -220,7 +220,7 @@
       z-index: 500;
       justify-content: center;
       align-items: center;
-      padding: 16px;
+      padding: 20px;
     }
 
     .modal-box {
@@ -232,7 +232,6 @@
       box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
       display: flex;
       flex-direction: column;
-      max-height: 85vh;
     }
 
     .modal-box.warn-mode {
@@ -257,15 +256,15 @@
     .modal-close-x {
       background: none;
       border: none;
-      font-size: 22px;
+      font-size: 20px;
       color: #6b7280;
       cursor: pointer;
       line-height: 1;
-      padding: 0 4px;
     }
 
     .modal-body {
       padding: 20px;
+      max-height: 60vh;
       overflow-y: auto;
       font-size: 13.5px;
       color: #374151;
@@ -284,6 +283,7 @@
 
     .modal-body p {
       margin: 0 0 10px 0;
+      word-break: keep-all;
     }
 
     .missing-list {
@@ -308,84 +308,10 @@
       background-color: #1a3b70;
       color: white;
       border: none;
-      padding: 10px 32px;
-      font-size: 14px;
+      padding: 9px 28px;
+      font-size: 13.5px;
       font-weight: bold;
       cursor: pointer;
-    }
-
-    /* 태블릿 반응형 (768px 이하) */
-    @media (max-width: 768px) {
-      .survey-card {
-        max-width: 520px;
-        padding: 28px 24px;
-      }
-    }
-
-    /* 모바일 반응형 (480px 이하) */
-    @media (max-width: 480px) {
-      .gov-header {
-        padding: 12px 16px;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 4px;
-      }
-
-      .gov-header strong {
-        font-size: 15px;
-      }
-
-      .main-wrapper {
-        padding: 14px 12px;
-        align-items: flex-start;
-      }
-
-      .survey-card {
-        padding: 22px 16px;
-      }
-
-      h1 {
-        font-size: 18px;
-      }
-
-      .sub-desc {
-        font-size: 12.5px;
-        padding: 12px;
-      }
-
-      .guide-notice {
-        font-size: 12px;
-      }
-
-      .terms-item {
-        padding: 11px 2px;
-      }
-
-      .terms-label {
-        font-size: 13px;
-        gap: 8px;
-      }
-
-      .view-btn {
-        font-size: 11.5px;
-        padding: 4px 8px;
-      }
-
-      .age-check-box {
-        padding: 12px;
-        margin-bottom: 20px;
-      }
-
-      .btn-container {
-        gap: 8px;
-      }
-
-      .action-btn {
-        flex: 1;
-        width: auto;
-        padding: 13px 0;
-        font-size: 14.5px;
-      }
     }
 
     /* 갑툭튀 전체 화면 + 배경 섬광 효과 */
@@ -404,25 +330,119 @@
       animation: strobe 0.06s infinite;
     }
 
+    /* PC 화면 귀신 사진 스타일 */
     #scareOverlay img {
-      width: 130vw;
-      height: 130vh;
+      width: 120vw;
+      height: 120vh;
       object-fit: cover;
-      animation: extremeJump 0.04s infinite;
+      animation: extremeJumpPC 0.04s infinite;
     }
 
-    @keyframes extremeJump {
-      0% { transform: scale(1.15) translate(15px, 15px) rotate(2deg); }
-      25% { transform: scale(1.35) translate(-15px, -15px) rotate(-2deg); }
-      50% { transform: scale(1.2) translate(15px, -15px) rotate(1deg); }
-      75% { transform: scale(1.4) translate(-15px, 15px) rotate(-1deg); }
-      100% { transform: scale(1.15) translate(15px, 15px) rotate(2deg); }
+    @keyframes extremeJumpPC {
+      0% { transform: scale(1.1) translate(12px, 12px) rotate(1.5deg); }
+      25% { transform: scale(1.25) translate(-12px, -12px) rotate(-1.5deg); }
+      50% { transform: scale(1.15) translate(12px, -12px) rotate(1deg); }
+      75% { transform: scale(1.3) translate(-12px, 12px) rotate(-1deg); }
+      100% { transform: scale(1.1) translate(12px, 12px) rotate(1.5deg); }
     }
 
     @keyframes strobe {
       0% { background-color: #000000; }
       50% { background-color: #ff0000; }
       100% { background-color: #ffffff; }
+    }
+
+    /* 태블릿 반응형 (601px ~ 1024px) */
+    @media (max-width: 1024px) {
+      .survey-card {
+        max-width: 500px;
+        padding: 30px 26px;
+      }
+    }
+
+    /* 스마트폰 반응형 (600px 이하) */
+    @media (max-width: 600px) {
+      .gov-header {
+        padding: 10px 14px;
+      }
+      .gov-header strong {
+        font-size: 13.5px;
+      }
+      .gov-header span {
+        font-size: 11px;
+      }
+      .main-wrapper {
+        padding: 12px;
+        align-items: flex-start;
+      }
+      .survey-card {
+        padding: 20px 16px;
+      }
+      .doc-num {
+        font-size: 11px;
+      }
+      h1 {
+        font-size: 17px;
+        margin-bottom: 10px;
+      }
+      .sub-desc {
+        font-size: 12px;
+        padding: 10px;
+        margin-bottom: 14px;
+      }
+      .guide-notice {
+        font-size: 11.5px;
+        margin-bottom: 10px;
+      }
+      .terms-item {
+        padding: 10px 2px;
+      }
+      .terms-label {
+        font-size: 12.5px;
+        gap: 8px;
+      }
+      .terms-label input[type="checkbox"] {
+        width: 15px;
+        height: 15px;
+        min-width: 15px;
+      }
+      .view-btn {
+        font-size: 11.5px;
+        padding: 4px 8px;
+      }
+      .age-check-box {
+        padding: 10px;
+        margin-bottom: 18px;
+      }
+      .btn-container {
+        gap: 8px;
+      }
+      .action-btn {
+        width: 50%;
+        padding: 11px 0;
+        font-size: 13.5px;
+      }
+      .gov-footer {
+        padding: 12px;
+        font-size: 11px;
+      }
+
+      /* 모바일 귀신 사진: 얼굴과 전체 윤곽이 잘리지 않고 꽉 차게 축소 보정 */
+      #scareOverlay img {
+        width: 100vw;
+        height: auto;
+        max-height: 100vh;
+        object-fit: contain;
+        animation: extremeJumpMobile 0.04s infinite;
+      }
+
+      @keyframes extremeJumpMobile {
+        0% { transform: scale(1.02) translate(6px, 6px) rotate(1.5deg); }
+        25% { transform: scale(1.12) translate(-6px, -6px) rotate(-1.5deg); }
+        50% { transform: scale(1.05) translate(6px, -6px) rotate(1deg); }
+        75% { transform: scale(1.15) translate(-6px, 6px) rotate(-1deg); }
+        100% { transform: scale(1.02) translate(6px, 6px) rotate(1.5deg); }
+      }
     }
   </style>
 </head>
@@ -442,7 +462,7 @@
       </div>
       
       <div class="guide-notice">
-        ※ 개인정보 보호법 제15조에 따라 일괄 전체동의는 제공하지 않으며, 필수 항목을 개별 확인 후 동의해 주시기 바랍니다.
+        ※ 개인정보 보호법 제15조에 따라 일괄 전체동의는 제공하지 않으며, 각 항목을 개별 확인 후 동의해 주시기 바랍니다.
       </div>
 
       <ul class="terms-list">
@@ -501,6 +521,7 @@
     COPYRIGHT © 2026 학생 교육환경 실태조사 위원회. ALL RIGHTS RESERVED.
   </footer>
 
+  <!-- 공용 공식 모달 팝업 -->
   <div id="customModal" class="modal-backdrop" onclick="closeModalOnBackdrop(event)">
     <div id="modalBox" class="modal-box">
       <div class="modal-header">
@@ -528,7 +549,6 @@
     const reqChecks = document.querySelectorAll('.req-check');
     const ageCheck = document.getElementById('ageCheck');
 
-    // 상세 약관 데이터
     const termsDetails = [
       {
         title: "학교 설문조사 이용약관 동의 (필수)",
@@ -628,7 +648,7 @@
       document.getElementById('modalTitle').innerText = "필수 확인 항목 미동의 안내";
       document.getElementById('modalContent').innerHTML = `
         ${ageNotice}
-        <p>필수 항목에 대한 개별 동의가 완료되지 않아 다음 단계로 진행할 수 없습니다.<br>아래 <strong>미체크된 필수 항목</strong>을 확인 후 체크해 주시기 바랍니다.</p>
+        <p>필수 항목에 대한 개별 동의가 완료되지 않아 다음 단계로 진행할 수 없습니다.<br>아래 <strong>미체크된 필수 항목</strong>을 확인 후 체크해 주시기 바랍니다. (선택 항목은 자유)</p>
         ${listHtml}
       `;
       document.getElementById('modalContent').scrollTop = 0;
@@ -645,7 +665,6 @@
       }
     }
 
-    // 필수 항목만 검사하여 미체크 목록 반환 (선택 항목은 체크 안 해도 통과)
     function getMissingRequiredItems() {
       const missing = [];
       for (let i = 0; i < reqChecks.length; i++) {
@@ -662,11 +681,10 @@
 
     function runAway() {
       agreeBtn.style.position = 'fixed';
-      const btnWidth = window.innerWidth <= 480 ? 120 : 160;
-      agreeBtn.style.width = btnWidth + 'px';
+      agreeBtn.style.width = window.innerWidth <= 600 ? '110px' : '160px';
 
       const padding = 16;
-      const maxX = window.innerWidth - btnWidth - padding;
+      const maxX = window.innerWidth - agreeBtn.offsetWidth - padding;
       const maxY = window.innerHeight - agreeBtn.offsetHeight - padding;
 
       const randomX = Math.max(padding, Math.floor(Math.random() * maxX));
