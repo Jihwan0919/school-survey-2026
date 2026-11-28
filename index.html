@@ -2,13 +2,9 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>2026학년도 학생 생활 및 교육환경 실태조사</title>
   <style>
-    * {
-      box-sizing: border-box;
-    }
-
     body {
       margin: 0;
       min-height: 100vh;
@@ -52,7 +48,7 @@
       padding: 20px;
     }
 
-    /* 진지한 설문조사 서식 카드 */
+    /* 설문조사 서식 카드 */
     .survey-card {
       background: #ffffff;
       width: 100%;
@@ -61,6 +57,7 @@
       border: 1px solid #d1d5db;
       border-top: 4px solid #1a3b70;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      box-sizing: border-box;
     }
 
     .doc-num {
@@ -75,7 +72,6 @@
       font-weight: bold;
       color: #111827;
       letter-spacing: -0.5px;
-      word-break: keep-all;
     }
 
     .sub-desc {
@@ -86,7 +82,6 @@
       background-color: #f8fafc;
       padding: 14px;
       border: 1px solid #e2e8f0;
-      word-break: keep-all;
     }
 
     .guide-notice {
@@ -94,8 +89,6 @@
       color: #b91c1c;
       font-weight: bold;
       margin-bottom: 14px;
-      line-height: 1.45;
-      word-break: keep-all;
     }
 
     /* 약관 리스트 스타일 */
@@ -112,7 +105,6 @@
       align-items: center;
       padding: 13px 6px;
       border-bottom: 1px solid #e5e7eb;
-      gap: 8px;
     }
 
     .terms-label {
@@ -122,16 +114,14 @@
       font-size: 14px;
       color: #1f2937;
       cursor: pointer;
-      word-break: keep-all;
     }
 
     .terms-label input[type="checkbox"] {
       width: 17px;
       height: 17px;
-      min-width: 17px;
       accent-color: #1a3b70;
       cursor: pointer;
-      margin: 0;
+      flex-shrink: 0;
     }
 
     .req-tag {
@@ -148,9 +138,8 @@
       color: #4b5563;
       background-color: #f3f4f6;
       border: 1px solid #d1d5db;
-      padding: 5px 10px;
+      padding: 4px 10px;
       cursor: pointer;
-      white-space: nowrap;
       flex-shrink: 0;
     }
 
@@ -208,7 +197,7 @@
       background-color: #f9fafb;
     }
 
-    /* 공용 공식 모달 팝업 스타일 */
+    /* 모달 팝업 스타일 */
     .modal-backdrop {
       display: none;
       position: fixed;
@@ -220,7 +209,8 @@
       z-index: 500;
       justify-content: center;
       align-items: center;
-      padding: 20px;
+      padding: 16px;
+      box-sizing: border-box;
     }
 
     .modal-box {
@@ -239,7 +229,7 @@
     }
 
     .modal-header {
-      padding: 15px 20px;
+      padding: 14px 18px;
       border-bottom: 1px solid #e5e7eb;
       display: flex;
       justify-content: space-between;
@@ -249,7 +239,7 @@
 
     .modal-header h2 {
       margin: 0;
-      font-size: 16px;
+      font-size: 15px;
       color: #111827;
     }
 
@@ -263,18 +253,18 @@
     }
 
     .modal-body {
-      padding: 20px;
-      max-height: 60vh;
+      padding: 18px;
+      max-height: 300px;
       overflow-y: auto;
-      font-size: 13.5px;
+      font-size: 13px;
       color: #374151;
-      line-height: 1.7;
+      line-height: 1.65;
     }
 
     .modal-body h3 {
-      font-size: 13.5px;
+      font-size: 13px;
       color: #1a3b70;
-      margin: 14px 0 6px 0;
+      margin: 12px 0 4px 0;
     }
 
     .modal-body h3:first-child {
@@ -282,23 +272,22 @@
     }
 
     .modal-body p {
-      margin: 0 0 10px 0;
-      word-break: keep-all;
+      margin: 0 0 8px 0;
     }
 
     .missing-list {
-      margin: 12px 0 0 0;
-      padding: 12px 16px 12px 30px;
+      margin: 10px 0 0 0;
+      padding: 10px 14px 10px 26px;
       background-color: #fef2f2;
       border: 1px solid #fecaca;
       color: #991b1b;
       font-weight: bold;
-      font-size: 13.5px;
-      line-height: 1.8;
+      font-size: 13px;
+      line-height: 1.7;
     }
 
     .modal-footer {
-      padding: 12px 20px;
+      padding: 10px 18px;
       border-top: 1px solid #e5e7eb;
       text-align: center;
       background-color: #f9fafb;
@@ -308,13 +297,13 @@
       background-color: #1a3b70;
       color: white;
       border: none;
-      padding: 9px 28px;
-      font-size: 13.5px;
+      padding: 8px 24px;
+      font-size: 13px;
       font-weight: bold;
       cursor: pointer;
     }
 
-    /* 갑툭튀 전체 화면 + 배경 섬광 효과 */
+    /* 비동의 클릭 시 갑툭튀 사진 오버레이 */
     #scareOverlay {
       display: none;
       position: fixed;
@@ -330,37 +319,50 @@
       animation: strobe 0.06s infinite;
     }
 
-    /* PC 화면 귀신 사진 스타일 */
     #scareOverlay img {
-      width: 120vw;
-      height: 120vh;
-      object-fit: cover;
-      animation: extremeJumpPC 0.04s infinite;
+      width: 48vw;
+      max-width: 520px;
+      height: 104vh;
+      object-fit: fill;
+      animation: tallStretchJump 0.05s infinite;
     }
 
-    @keyframes extremeJumpPC {
-      0% { transform: scale(1.1) translate(12px, 12px) rotate(1.5deg); }
-      25% { transform: scale(1.25) translate(-12px, -12px) rotate(-1.5deg); }
-      50% { transform: scale(1.15) translate(12px, -12px) rotate(1deg); }
-      75% { transform: scale(1.3) translate(-12px, 12px) rotate(-1deg); }
-      100% { transform: scale(1.1) translate(12px, 12px) rotate(1.5deg); }
+    @keyframes tallStretchJump {
+      0% { transform: scaleX(0.95) scaleY(1.08) translate(10px, 8px) rotate(1.5deg); }
+      25% { transform: scaleX(1.0) scaleY(1.16) translate(-10px, -8px) rotate(-1.5deg); }
+      50% { transform: scaleX(0.96) scaleY(1.10) translate(10px, -8px) rotate(1deg); }
+      75% { transform: scaleX(1.02) scaleY(1.18) translate(-10px, 8px) rotate(-1deg); }
+      100% { transform: scaleX(0.95) scaleY(1.08) translate(10px, 8px) rotate(1.5deg); }
     }
 
     @keyframes strobe {
       0% { background-color: #000000; }
       50% { background-color: #ff0000; }
-      100% { background-color: #ffffff; }
+      100% { background-color: #000000; }
     }
 
-    /* 태블릿 반응형 (601px ~ 1024px) */
-    @media (max-width: 1024px) {
-      .survey-card {
-        max-width: 500px;
-        padding: 30px 26px;
-      }
+    /* 동의 10번 실패 시 일반 전체화면 동영상 오버레이 */
+    #videoOverlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background-color: #000000;
+      z-index: 9998;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
     }
 
-    /* 스마트폰 반응형 (600px 이하) */
+    #videoOverlay video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    /* 스마트폰/태블릿 반응형 축소 스타일 */
     @media (max-width: 600px) {
       .gov-header {
         padding: 10px 14px;
@@ -372,8 +374,7 @@
         font-size: 11px;
       }
       .main-wrapper {
-        padding: 12px;
-        align-items: flex-start;
+        padding: 10px;
       }
       .survey-card {
         padding: 20px 16px;
@@ -382,66 +383,52 @@
         font-size: 11px;
       }
       h1 {
-        font-size: 17px;
-        margin-bottom: 10px;
+        font-size: 16.5px;
+        margin-bottom: 8px;
       }
       .sub-desc {
         font-size: 12px;
         padding: 10px;
         margin-bottom: 14px;
+        line-height: 1.5;
       }
       .guide-notice {
         font-size: 11.5px;
         margin-bottom: 10px;
       }
       .terms-item {
-        padding: 10px 2px;
+        padding: 9px 2px;
       }
       .terms-label {
         font-size: 12.5px;
-        gap: 8px;
+        gap: 7px;
       }
       .terms-label input[type="checkbox"] {
         width: 15px;
         height: 15px;
-        min-width: 15px;
       }
       .view-btn {
-        font-size: 11.5px;
-        padding: 4px 8px;
+        font-size: 11px;
+        padding: 3px 7px;
       }
       .age-check-box {
         padding: 10px;
-        margin-bottom: 18px;
-      }
-      .btn-container {
-        gap: 8px;
+        margin-bottom: 16px;
       }
       .action-btn {
-        width: 50%;
+        width: 115px;
         padding: 11px 0;
         font-size: 13.5px;
       }
       .gov-footer {
-        padding: 12px;
-        font-size: 11px;
+        padding: 10px;
+        font-size: 10.5px;
       }
-
-      /* 모바일 귀신 사진: 얼굴과 전체 윤곽이 잘리지 않고 꽉 차게 축소 보정 */
       #scareOverlay img {
-        width: 100vw;
-        height: auto;
-        max-height: 100vh;
-        object-fit: contain;
-        animation: extremeJumpMobile 0.04s infinite;
-      }
-
-      @keyframes extremeJumpMobile {
-        0% { transform: scale(1.02) translate(6px, 6px) rotate(1.5deg); }
-        25% { transform: scale(1.12) translate(-6px, -6px) rotate(-1.5deg); }
-        50% { transform: scale(1.05) translate(6px, -6px) rotate(1deg); }
-        75% { transform: scale(1.15) translate(-6px, 6px) rotate(-1deg); }
-        100% { transform: scale(1.02) translate(6px, 6px) rotate(1.5deg); }
+        width: 82vw;
+        max-width: none;
+        height: 102vh;
+        object-fit: fill;
       }
     }
   </style>
@@ -521,7 +508,6 @@
     COPYRIGHT © 2026 학생 교육환경 실태조사 위원회. ALL RIGHTS RESERVED.
   </footer>
 
-  <!-- 공용 공식 모달 팝업 -->
   <div id="customModal" class="modal-backdrop" onclick="closeModalOnBackdrop(event)">
     <div id="modalBox" class="modal-box">
       <div class="modal-header">
@@ -539,15 +525,25 @@
     <img id="scareImg" src="scare.jpg" alt="깜짝 사진">
   </div>
 
+  <div id="videoOverlay">
+    <video id="scareVideo" src="video.mp4" playsinline></video>
+  </div>
+
   <audio id="scareAudio" src="scream.mp3" preload="auto" loop></audio>
 
   <script>
     const agreeBtn = document.getElementById('agreeBtn');
     const disagreeBtn = document.getElementById('disagreeBtn');
     const scareOverlay = document.getElementById('scareOverlay');
+    const videoOverlay = document.getElementById('videoOverlay');
+    const scareVideo = document.getElementById('scareVideo');
     const scareAudio = document.getElementById('scareAudio');
     const reqChecks = document.querySelectorAll('.req-check');
+    const optCheck = document.querySelector('.opt-check');
     const ageCheck = document.getElementById('ageCheck');
+
+    let dodgeCount = 0;
+    let autoResetTimer = null;
 
     const termsDetails = [
       {
@@ -648,7 +644,7 @@
       document.getElementById('modalTitle').innerText = "필수 확인 항목 미동의 안내";
       document.getElementById('modalContent').innerHTML = `
         ${ageNotice}
-        <p>필수 항목에 대한 개별 동의가 완료되지 않아 다음 단계로 진행할 수 없습니다.<br>아래 <strong>미체크된 필수 항목</strong>을 확인 후 체크해 주시기 바랍니다. (선택 항목은 자유)</p>
+        <p>필수 항목에 대한 개별 동의가 완료되지 않아 다음 단계로 진행할 수 없습니다.<br>아래 <strong>미체크된 필수 항목</strong>을 확인 후 모두 체크해 주시기 바랍니다.</p>
         ${listHtml}
       `;
       document.getElementById('modalContent').scrollTop = 0;
@@ -665,7 +661,7 @@
       }
     }
 
-    function getMissingRequiredItems() {
+    function getMissingItems() {
       const missing = [];
       for (let i = 0; i < reqChecks.length; i++) {
         if (!reqChecks[i].checked) {
@@ -675,13 +671,74 @@
       return missing;
     }
 
-    function isRequiredChecked() {
-      return getMissingRequiredItems().length === 0;
+    function isAllReqChecked() {
+      return getMissingItems().length === 0;
+    }
+
+    // 처음 설문조사 화면으로 자동 초기화 및 복귀
+    function resetToStart() {
+      if (autoResetTimer) {
+        clearTimeout(autoResetTimer);
+        autoResetTimer = null;
+      }
+
+      scareOverlay.style.display = 'none';
+      videoOverlay.style.display = 'none';
+
+      scareAudio.pause();
+      scareAudio.currentTime = 0;
+
+      scareVideo.pause();
+      scareVideo.currentTime = 0;
+
+      if (document.fullscreenElement && document.exitFullscreen) {
+        document.exitFullscreen().catch(function() {});
+      }
+
+      for (let i = 0; i < reqChecks.length; i++) {
+        reqChecks[i].checked = false;
+      }
+      if (optCheck) {
+        optCheck.checked = false;
+      }
+
+      dodgeCount = 0;
+      agreeBtn.style.position = '';
+      agreeBtn.style.left = '';
+      agreeBtn.style.top = '';
+      agreeBtn.style.width = '';
+    }
+
+    // 동영상 재생 종료 시 자동으로 처음 화면 복귀
+    scareVideo.addEventListener('ended', function() {
+      resetToStart();
+    });
+
+    function triggerVideo() {
+      videoOverlay.style.display = 'flex';
+
+      if (document.documentElement.requestFullscreen) {
+        document.documentElement.requestFullscreen().catch(function() {});
+      }
+
+      scareVideo.volume = 1.0;
+      scareVideo.currentTime = 0;
+      scareVideo.play().catch(function(err) {
+        console.log('동영상 재생 오류:', err);
+        autoResetTimer = setTimeout(resetToStart, 5000);
+      });
     }
 
     function runAway() {
+      dodgeCount++;
+
+      if (dodgeCount >= 10) {
+        triggerVideo();
+        return;
+      }
+
       agreeBtn.style.position = 'fixed';
-      agreeBtn.style.width = window.innerWidth <= 600 ? '110px' : '160px';
+      agreeBtn.style.width = window.innerWidth <= 600 ? '115px' : '160px';
 
       const padding = 16;
       const maxX = window.innerWidth - agreeBtn.offsetWidth - padding;
@@ -695,20 +752,20 @@
     }
 
     agreeBtn.addEventListener('mouseover', function() {
-      if (isRequiredChecked()) {
+      if (isAllReqChecked()) {
         runAway();
       }
     });
 
     agreeBtn.addEventListener('touchstart', function(e) {
-      if (isRequiredChecked()) {
+      if (isAllReqChecked()) {
         e.preventDefault();
         runAway();
       }
     });
 
     agreeBtn.addEventListener('click', function() {
-      const missingItems = getMissingRequiredItems();
+      const missingItems = getMissingItems();
       if (missingItems.length > 0) {
         openMissingModal(missingItems);
         return;
@@ -716,6 +773,7 @@
       runAway();
     });
 
+    // 비동의 클릭 시 갑툭튀 사진 + 비명 출력 후 5초 뒤 자동으로 처음 화면 복귀
     disagreeBtn.addEventListener('click', function() {
       scareOverlay.style.display = 'flex';
 
@@ -733,6 +791,11 @@
       if (navigator.vibrate) {
         navigator.vibrate(2000);
       }
+
+      if (autoResetTimer) {
+        clearTimeout(autoResetTimer);
+      }
+      autoResetTimer = setTimeout(resetToStart, 5000);
     });
   </script>
 
